@@ -1,15 +1,15 @@
 /* خدمة العمل بلا إنترنت: الملفات الأساسية تُحفظ عند التثبيت،
    والصوت والفيديو يُحفظان عند أول تشغيل ثم يعملان بلا شبكة. */
-const CACHE = 'qasaid-v1';
+const CACHE = 'qasaid-v2';
 const SHELL = [
   './',
   'index.html',
   'style.css',
   'app.js',
   'manifest.webmanifest',
-  'poems.json',
-  'icon-192.png',
-  'icon-512.png'
+  'data/poems.json',
+  'icons/icon-192.png',
+  'icons/icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
