@@ -1,6 +1,6 @@
 /* خدمة العمل بلا إنترنت: الملفات الأساسية تُحفظ عند التثبيت،
    والصوت والفيديو يُحفظان عند أول تشغيل ثم يعملان بلا شبكة. */
-const CACHE = 'qasaid-v2';
+const CACHE = 'qasaid-v3';
 const SHELL = [
   './',
   'index.html',
@@ -32,6 +32,18 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith(
       caches.match('index.html').then((hit) => hit || fetch(req))
+    );
+    return;
+  }
+
+  // بيانات القصائد: الشبكة أولاً حتى يظهر أي تحديث فوراً، والكاش بديل عند انقطاعها
+  if (req.url.endsWith('poems.json')) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }
