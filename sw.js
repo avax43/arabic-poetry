@@ -7,9 +7,9 @@ const SHELL = [
   'style.css',
   'app.js',
   'manifest.webmanifest',
-  'data/poems.json',
-  'icons/icon-192.png',
-  'icons/icon-512.png'
+  'poems.json',
+  'icon-192.png',
+  'icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {

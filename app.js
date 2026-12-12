@@ -33,7 +33,7 @@ function render(poems) {
     audio.controls = true;
     audio.preload = 'none';
     audio.addEventListener('error', () => { media.remove(); }, { once: true });
-    audio.src = 'media/' + p.id + '.mp3';
+    audio.src = p.id + '.mp3';
     audioWrap.append(audio);
     media.append(audioWrap);
 
@@ -43,9 +43,9 @@ function render(poems) {
     video.controls = true;
     video.playsInline = true;
     video.preload = 'none';
-    video.setAttribute('poster', 'media/' + p.id + '.jpg');
+    video.setAttribute('poster', p.id + '.jpg');
     video.addEventListener('error', () => { videoWrap.remove(); }, { once: true });
-    video.src = 'media/' + p.id + '.mp4';
+    video.src = p.id + '.mp4';
     videoWrap.append(video);
     media.append(videoWrap);
 
@@ -90,7 +90,7 @@ function setNet() {
 window.addEventListener('online', setNet);
 window.addEventListener('offline', setNet);
 
-fetch('data/poems.json')
+fetch('poems.json')
   .then((r) => r.json())
   .then((d) => { render(d.poems); setNet(); })
   .catch(() => {
